@@ -22,9 +22,9 @@ const agents = [
   { id: 'search', icon: Globe, label: 'Search' },
 ]
 
-const ChatInput = () => {
+const ChatInput = ({ loading, setLoading, setLoadingAgent }) => {
   const [value, setValue] = useState('')
-  const [loading, setLoading] = useState(false)
+
   const [selectedAgent, setSelectedAgent] = useState('auto')
   const { selectedConversation } = useSelector((state) => state.conversation)
   const [selectedFile, setselectedFile] = useState(null)
@@ -40,9 +40,9 @@ const ChatInput = () => {
     const SpeechRecognition =
       window.SpeechRecognition || window.webkitSpeechRecognition;
 
-   if (!SpeechRecognition) {
-    return;
-}
+    if (!SpeechRecognition) {
+      return;
+    }
 
     const recognition = new SpeechRecognition();
 
@@ -98,6 +98,15 @@ const ChatInput = () => {
     const prompt = value.trim()
     if (!prompt || loading) return
 
+    let activeAgent = selectedAgent
+
+    if (selectedFile?.type === 'application/pdf') {
+      activeAgent = 'pdfRag'
+    } else if (selectedFile?.type.startsWith('image/')) {
+      activeAgent = 'imageAnalyzer'
+    }
+
+    setLoadingAgent(activeAgent)
     setLoading(true)
     setValue('')
 
@@ -182,8 +191,8 @@ const ChatInput = () => {
     <div className="w-full overflow-hidden px-2 md:px-5 py-3 md:py-4 border-t border-white/[0.06] bg-[#0d0f14] shrink-0">
       <div className="flex flex-col gap-2 bg-white/[0.03] border border-white/[0.07] rounded-2xl px-3 md:px-4 pt-3 md:pt-3.5 pb-3">
 
-     <div className="flex w-full min-w-0 gap-1.5 md:gap-2 overflow-x-auto lg:flex-wrap py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-    {agents.map((agent) => {
+        <div className="flex w-full min-w-0 gap-1.5 md:gap-2 overflow-x-auto lg:flex-wrap py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {agents.map((agent) => {
             const isActive = selectedAgent === agent.id
             const Icon = agent.icon
 
@@ -206,7 +215,7 @@ const ChatInput = () => {
 
         {selectedFile && (
           <div className="my-1">
-           <div className="inline-flex max-w-full min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2 pr-3">
+            <div className="inline-flex max-w-full min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2 pr-3">
               {previewUrl ? (
                 <img
                   src={previewUrl}
@@ -218,7 +227,7 @@ const ChatInput = () => {
               )}
 
               {selectedFile.type === "application/pdf" && (
-               <span className="text-[12px] text-slate-300 min-w-0 max-w-[200px] truncate">
+                <span className="text-[12px] text-slate-300 min-w-0 max-w-[200px] truncate">
                   {selectedFile.name}
                 </span>
               )}
@@ -271,8 +280,8 @@ const ChatInput = () => {
               type="button"
               aria-label="Voice input"
               className={`flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-150 cursor-pointer ${listening
-                  ? "bg-red-500 text-white border-red-500"
-                  : "bg-transparent text-slate-600 hover:text-slate-400 hover:bg-white/[0.05] border-transparent"
+                ? "bg-red-500 text-white border-red-500"
+                : "bg-transparent text-slate-600 hover:text-slate-400 hover:bg-white/[0.05] border-transparent"
                 }`}
             >
               {listening ? <Mic size={16} /> : <MicOff size={16} />}

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import Nav from './Nav'
 import MessageList from './MessageList'
@@ -9,7 +9,8 @@ import { setMessages } from '../redux/messageSlice'
 function ChatArea({ setSidebarOpen, setArtifactOpen }) {
   const dispatch = useDispatch()
   const { selectedConversation } = useSelector((state) => state.conversation)
-
+  const [loading, setLoading] = useState(false)
+  const [loadingAgent, setLoadingAgent] = useState('auto')
   useEffect(() => {
     const getMesg = async () => {
       if (!selectedConversation?._id) {
@@ -31,8 +32,15 @@ function ChatArea({ setSidebarOpen, setArtifactOpen }) {
         setSidebarOpen={setSidebarOpen}
         setArtifactOpen={setArtifactOpen}
       />
-      <MessageList />
-      <ChatInput />
+      <MessageList
+        loading={loading}
+        loadingAgent={loadingAgent}
+      />
+      <ChatInput
+        loading={loading}
+        setLoading={setLoading}
+        setLoadingAgent={setLoadingAgent}
+      />
     </div>
   )
 }

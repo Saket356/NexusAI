@@ -8,6 +8,9 @@ import { addMessage, setArtifacts } from '../redux/messageSlice'
 import { addConversation, setConvTitle, setSelectedConversation } from '../redux/conversationSlice'
 import { useRef } from 'react'
 
+import getCurrentUser from '../features/getCurrentUser'
+import { setUserdata } from '../redux/userSlice'
+
 // ids must match the names used by the router / graph on the backend
 const agents = [
   { id: 'auto', icon: Zap, label: 'Auto' },
@@ -158,6 +161,10 @@ const ChatInput = () => {
           artifacts: data.artifacts || [],
         })
       )
+      const updatedUser = await getCurrentUser()
+      if (updatedUser) {
+        dispatch(setUserdata(updatedUser))
+      }
     } catch (error) {
       console.log('send message error:', error)
     } finally {

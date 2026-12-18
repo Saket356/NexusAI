@@ -10,9 +10,14 @@ const MessageList = ({ loading, loadingAgent }) => {
 const messagesEndRef = useRef(null)
 
 useEffect(() => {
-  messagesEndRef.current?.scrollIntoView({
-    behavior: 'smooth'
+  const frame = requestAnimationFrame(() => {
+    messagesEndRef.current?.scrollIntoView({
+      behavior: 'instant',
+      block: 'end'
+    })
   })
+
+  return () => cancelAnimationFrame(frame)
 }, [messages, loading])
 
   return (

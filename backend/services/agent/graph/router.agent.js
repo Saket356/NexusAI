@@ -3,27 +3,24 @@ import { getModel } from "../config/llmModels.js";
 const VALID_AGENTS = ["chat", "search", "coding", "pdf", "ppt", "vision"];
 
 export const routerAgent = async (state) => {
-  // user picked a specific chip, skip the LLM call
-  if (state.file) {
-    if (state.agent && state.agent !== "auto") {
-      return { agent: state.agent };
-    }
 
-    console.log("file in routers", state.file.mimetype)
+  // Handle uploaded files
+  if (state.file) {
     if (state.file.mimetype === "application/pdf") {
-      return {
-        ...state,
-        agent: "pdfRag"
-      }
+      return { agent: "pdfRag" };
     }
 
     if (state.file.mimetype.startsWith("image/")) {
-      return {
-        ...state,
-        agent: "imageAnalyzer"
-      }
+      return { agent: "imageAnalyzer" };
     }
   }
+
+  // Respect manually selected agent
+  if (state.agent && VALID_AGENTS.includes(state.agent)) {
+    return { agent: state.agent };
+  }
+
+  // Automatic routing
 
 
   const llm = await getModel("router");

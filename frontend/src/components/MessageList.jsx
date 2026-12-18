@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { useSelector } from 'react-redux'
 import { MessageSquare } from 'lucide-react'
 import MessageBubble from './MessageBubble'
@@ -6,6 +6,13 @@ import MessageBubble from './MessageBubble'
 const MessageList = () => {
   const { selectedConversation } = useSelector((state) => state.conversation)
   const { messages } = useSelector((state) => state.message)
+const messagesEndRef = useRef(null)
+
+useEffect(() => {
+  messagesEndRef.current?.scrollIntoView({
+    behavior: 'smooth'
+  })
+}, [messages])
 
   return (
     <div className="flex-1 min-h-0 overflow-y-auto px-3 md:px-6 py-4 md:py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -43,6 +50,7 @@ const MessageList = () => {
               <MessageBubble role={msg?.role} content={msg?.content} images={msg.images || []} />
             </div>
           ))}
+          <div ref={messagesEndRef} />
         </div>
       )}
     </div>

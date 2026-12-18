@@ -134,7 +134,7 @@ const SideBar = () => {
                 <button
                     type="button"
                     aria-label="New chat"
-                    onClick={handleCreateConversation}
+                    onClick={() => dispatch(setSelectedConversation(null))}
                     className="flex items-center justify-center w-9 h-9 rounded-xl text-white bg-gradient-to-br from-indigo-500 to-violet-700 hover:opacity-90 transition-opacity duration-150 cursor-pointer mb-1"
                 >
                     <Plus size={16} />
@@ -189,13 +189,13 @@ const SideBar = () => {
                 {/* header */}
                 <div className="flex items-center gap-2.5 px-4 py-4 border-b border-white/[0.06] shrink-0">
 
-                    <button
+                   <button
                         type="button"
-                        aria-label="Collapse sidebar"
-                        onClick={() => setCollapsed(true)}
-                        className="hidden md:flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 cursor-pointer"
+                        aria-label="New chat"
+                        onClick={() => dispatch(setSelectedConversation(null))}
+                        className="flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 cursor-pointer"
                     >
-                        <PanelLeftIcon size={20} />
+                        <PenSquare size={14} />
                     </button>
 
                     <span className="text-[16px] font-semibold text-slate-100 tracking-tight flex-1 truncate">
@@ -206,13 +206,13 @@ const SideBar = () => {
                         {planName}
                     </span>
 
-                    <button
+                     <button
                         type="button"
-                        aria-label="New chat"
-                        onClick={handleCreateConversation}
-                        className="flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 cursor-pointer"
+                        aria-label="Collapse sidebar"
+                        onClick={() => setCollapsed(true)}
+                        className="hidden md:flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 cursor-pointer"
                     >
-                        <PenSquare size={14} />
+                        <PanelLeftIcon size={20} />
                     </button>
 
                 </div>

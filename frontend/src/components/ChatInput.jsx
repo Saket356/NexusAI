@@ -32,9 +32,15 @@ const ChatInput = ({ loading, setLoading, setLoadingAgent }) => {
   const [listening, setListening] = useState(false)
   const recognitionRef = useRef(null)
   const fileRef = useRef(null)
+ const inputRef = useRef(null) 
 
 
   const dispatch = useDispatch()
+  useEffect(() => {
+    if (!loading) {
+        inputRef.current?.focus()
+    }
+}, [loading])
 
   useEffect(() => {
     const SpeechRecognition =
@@ -248,6 +254,7 @@ const ChatInput = ({ loading, setLoading, setLoadingAgent }) => {
         )}
 
         <textarea
+         ref={inputRef}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleKeyDown}

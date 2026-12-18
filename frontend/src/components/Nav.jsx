@@ -1,26 +1,53 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
-import { MessageSquare } from 'lucide-react'
+import { MessageSquare, Menu, Code2 } from 'lucide-react'
 
-const Nav = () => {
-    const { selectedConversation } = useSelector((state) => state.conversation)
-    const { messages } = useSelector((state) => state.message)
+function Nav({ setSidebarOpen, setArtifactOpen }) {
+    const { selectedConversation } = useSelector(
+        (state) => state.conversation
+    )
 
-    if (!selectedConversation) return null
+    const { messages, artifacts } = useSelector(
+        (state) => state.message
+    )
 
     return (
-        <div className="h-14 flex items-center gap-2.5 px-3 md:px-5 border-b border-white/[0.06] bg-[#0d0f14] shrink-0">
-            <div className="flex items-center justify-center shrink-0 w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-400">
-                <MessageSquare size={14} />
-            </div>
+        <div className="h-14 flex items-center gap-3 px-3 md:px-5 border-b border-white/[0.06] shrink-0">
 
-            <div className="min-w-0 truncate text-sm font-medium text-slate-100">
-                {selectedConversation.title || "New Chat"}
-            </div>
+            <button
+                type="button"
+                aria-label="Open sidebar"
+                onClick={() => setSidebarOpen(true)}
+                className="md:hidden flex items-center justify-center w-8 h-8 shrink-0 rounded-lg text-slate-400 hover:bg-white/[0.05] cursor-pointer"
+            >
+                <Menu size={20} />
+            </button>
 
-            <div className="shrink-0 whitespace-nowrap text-[10px] font-medium text-slate-500 bg-white/[0.05] border border-white/[0.06] px-2 py-0.5 rounded-full">
-                {messages?.length || 0} {messages?.length === 1 ? "Message" : "Messages"}
-            </div>
+            <MessageSquare
+                size={17}
+                className="hidden sm:block text-indigo-400 shrink-0"
+            />
+
+            <span className="flex-1 min-w-0 truncate text-sm font-medium text-slate-200">
+                {selectedConversation?.title || "NexusAI"}
+            </span>
+
+            {selectedConversation && (
+                <span className="hidden sm:block text-xs text-slate-500 shrink-0">
+                    {messages?.length || 0} messages
+                </span>
+            )}
+
+            {artifacts?.length > 0 && (
+                <button
+                    type="button"
+                    aria-label="Open artifact"
+                    onClick={() => setArtifactOpen(true)}
+                    className="xl:hidden flex items-center justify-center w-8 h-8 shrink-0 rounded-lg text-indigo-400 hover:bg-white/[0.05] cursor-pointer"
+                >
+                    <Code2 size={20} />
+                </button>
+            )}
         </div>
     )
 }

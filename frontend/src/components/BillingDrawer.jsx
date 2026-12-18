@@ -90,7 +90,7 @@ function BillingDrawer({ open, onClose, onSelectPlan }) {
                         animate={{ x: 0 }}
                         exit={{ x: '100%' }}
                         transition={{ duration: 0.25 }}
-                        className="fixed right-0 top-0 z-50 h-screen w-full max-w-[380px] bg-[#0f1117] border-l border-white/10 shadow-2xl flex flex-col"
+                        className="fixed right-0 top-0 z-50 h-dvh w-full max-w-[380px] bg-[#0f1117] border-l border-white/10 shadow-2xl flex flex-col"
                     >
                         <div className="h-14 px-5 border-b border-white/[0.06] flex items-center justify-between shrink-0">
                             <div className="flex items-center gap-2 text-slate-100 text-sm font-semibold">

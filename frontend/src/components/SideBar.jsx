@@ -28,8 +28,10 @@ import {
 import { setUserdata } from '../redux/userSlice'
 import logOut from '../features/logOut'
 
-const SideBar = () => {
-    const [collapsed, setCollapsed] = useState(false)
+const SideBar = ({ sidebarOpen, setSidebarOpen }) => {
+    const [collapsed, setCollapsed] = useState(
+        () => window.innerWidth < 1024
+    )
 
     const dispatch = useDispatch()
 
@@ -118,10 +120,9 @@ const SideBar = () => {
     const planName = userData?.plan || 'free'
     const planLabel = `${planName.charAt(0).toUpperCase()}${planName.slice(1)} Plan`
 
-    if (collapsed) {
+    if (collapsed && !sidebarOpen) {
         return (
-            <div className="hidden md:flex flex-col items-center w-[56px] h-screen bg-[#0d0f14] border-r border-white/[0.06] py-4 gap-1 shrink-0">
-
+            <div className="hidden md:flex flex-col items-center w-[56px] h-full bg-[#0d0f14] border-r border-white/[0.06] py-4 gap-1 shrink-0">
                 <button
                     type="button"
                     aria-label="Expand sidebar"
@@ -182,17 +183,25 @@ const SideBar = () => {
     }
 
     return (
-        <div className="fixed md:static inset-y-0 left-0 z-50 w-[230px] lg:w-[270px] h-screen shrink-0 bg-[#0d0f14] border-r border-white/[0.06]">
-
-            <div className="flex flex-col h-full min-h-0">
+        <div className={`
+        ${sidebarOpen ? 'flex' : 'hidden md:flex'}
+        fixed md:relative inset-y-0 left-0 z-40
+        w-[230px] lg:w-[270px] max-w-[85vw]
+        h-dvh md:h-full shrink-0 flex-col
+        bg-[#0d0f14] border-r border-white/[0.06]
+    `}>
+            <div className="flex flex-col w-full h-full min-h-0">
 
                 {/* header */}
                 <div className="flex items-center gap-2.5 px-4 py-4 border-b border-white/[0.06] shrink-0">
 
-                   <button
+                    <button
                         type="button"
                         aria-label="New chat"
-                        onClick={() => dispatch(setSelectedConversation(null))}
+                        onClick={() => {
+                            dispatch(setSelectedConversation(null))
+                            setSidebarOpen(false)
+                        }}
                         className="flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 cursor-pointer"
                     >
                         <PenSquare size={14} />
@@ -206,12 +215,16 @@ const SideBar = () => {
                         {planName}
                     </span>
 
-                     <button
+                    <button
                         type="button"
                         aria-label="Collapse sidebar"
-                        onClick={() => setCollapsed(true)}
-                        className="hidden md:flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 cursor-pointer"
-                    >
+                        onClick={() => {
+                            setSidebarOpen(false)
+                            if (window.innerWidth >= 768) {
+                                setCollapsed(true)
+                            }
+                        }}
+                        className="flex items-center justify-center w-7 h-7 shrink-0 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 cursor-pointer"   >
                         <PanelLeftIcon size={20} />
                     </button>
 
@@ -221,7 +234,10 @@ const SideBar = () => {
                 <div className="px-4 pt-4 pb-1 shrink-0">
                     <button
                         type="button"
-                        onClick={() => dispatch(setSelectedConversation(null))}
+                        onClick={() => {
+                            dispatch(setSelectedConversation(null))
+                            setSidebarOpen(false)
+                        }}
                         className="w-full flex items-center justify-center gap-2 text-sm font-medium text-white bg-gradient-to-br from-indigo-500 to-violet-700 rounded-xl py-[10px] cursor-pointer hover:opacity-90 transition-opacity duration-150"
                     >
                         <Plus size={15} />
@@ -243,7 +259,10 @@ const SideBar = () => {
                         return (
                             <div
                                 key={conv._id}
-                                onClick={() => dispatch(setSelectedConversation(conv))}
+                                onClick={() => {
+                                    dispatch(setSelectedConversation(conv))
+                                    setSidebarOpen(false)
+                                }}
                                 className={`group flex items-center gap-2.5 cursor-pointer mb-0.5 px-3 py-2.5 rounded-[10px] border transition-colors duration-150
                                     ${isActive
                                         ? 'bg-indigo-500/10 border-indigo-500/[0.18]'

@@ -15,8 +15,7 @@ useEffect(() => {
 }, [messages])
 
   return (
-    <div className="flex-1 min-h-0 overflow-y-auto px-3 md:px-6 py-4 md:py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      {messages.length === 0 || !selectedConversation ? (
+   <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden px-3 md:px-6 py-4 md:py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">     {messages.length === 0 || !selectedConversation ? (
         <div className="h-full flex flex-col items-center justify-center gap-4 text-center">
           <div className="flex flex-col items-center gap-3">
             <div className="flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-700 shadow-lg shadow-indigo-500/20">

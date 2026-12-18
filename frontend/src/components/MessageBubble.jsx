@@ -23,10 +23,9 @@ const MessageBubble = ({ role, content, images = [] }) => {
   }, [lightBox])
 
   return (
-    <div className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
+    <div className={`flex w-full min-w-0 ${isUser ? 'justify-end' : 'justify-start'}`}>
       <div
-        className={`max-w-[92%] md:max-w-[80%] xl:max-w-[72%] min-w-0 px-4 py-2.5 rounded-2xl text-[13.5px] leading-relaxed break-words overflow-hidden
-          ${isUser
+        className={`max-w-[95%] md:max-w-[85%] xl:max-w-[80%] min-w-0 px-3 sm:px-4 py-2.5 rounded-2xl text-[13.5px] leading-relaxed break-words overflow-hidden        ${isUser
             ? 'bg-gradient-to-br from-indigo-500 to-violet-700 text-white rounded-tr-sm whitespace-pre-wrap'
             : 'bg-white/[0.04] border border-white/[0.07] text-slate-200 rounded-tl-sm'
           }`}
@@ -61,10 +60,9 @@ const MessageBubble = ({ role, content, images = [] }) => {
                   <code className="px-1.5 py-0.5 rounded bg-white/[0.08] text-indigo-300 text-[12.5px]" {...props}>{children}</code>
                 ),
               pre: (props) => (
-                <pre className="my-2 p-3 rounded-lg bg-black/40 border border-white/[0.06] overflow-x-auto" {...props} />
-              ),
+             <pre className="my-2 p-3 rounded-lg bg-black/40 border border-white/[0.06] max-w-full overflow-x-auto" {...props} />   ),
               table: (props) => (
-                <div className="my-2 overflow-x-auto">
+                <div className="my-2 max-w-full overflow-x-auto">
                   <table className="w-full text-left border-collapse" {...props} />
                 </div>
               ),
@@ -87,8 +85,7 @@ const MessageBubble = ({ role, content, images = [] }) => {
                 referrerPolicy="no-referrer"
                 onClick={() => setLightBox(src)}
                 onError={(e) => e.currentTarget.remove()}
-                className="w-32 h-24 sm:w-40 sm:h-28 rounded-xl object-cover border border-white/10 cursor-zoom-in hover:opacity-90 transition"
-              />
+                className="w-32 h-24 sm:w-40 sm:h-28 max-w-full rounded-xl object-cover border border-white/10 cursor-zoom-in hover:opacity-90 transition"    />
             ))}
           </div>
         )}

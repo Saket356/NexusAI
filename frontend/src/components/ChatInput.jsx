@@ -40,10 +40,9 @@ const ChatInput = () => {
     const SpeechRecognition =
       window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    if (!SpeechRecognition) {
-      alert("Speech recognition is not supported in this browser.");
-      return;
-    }
+   if (!SpeechRecognition) {
+    return;
+}
 
     const recognition = new SpeechRecognition();
 
@@ -183,8 +182,8 @@ const ChatInput = () => {
     <div className="w-full overflow-hidden px-2 md:px-5 py-3 md:py-4 border-t border-white/[0.06] bg-[#0d0f14] shrink-0">
       <div className="flex flex-col gap-2 bg-white/[0.03] border border-white/[0.07] rounded-2xl px-3 md:px-4 pt-3 md:pt-3.5 pb-3">
 
-        <div className="flex w-full gap-1.5 md:gap-2 flex-wrap">
-          {agents.map((agent) => {
+     <div className="flex w-full min-w-0 gap-1.5 md:gap-2 overflow-x-auto lg:flex-wrap py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    {agents.map((agent) => {
             const isActive = selectedAgent === agent.id
             const Icon = agent.icon
 
@@ -193,7 +192,7 @@ const ChatInput = () => {
                 key={agent.id}
                 type="button"
                 onClick={() => setSelectedAgent(agent.id)}
-                className={`flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-full border text-[11px] md:text-[12px] font-medium cursor-pointer transition-all duration-150
+                className={`flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-full border text-[11px] md:text-[12px] font-medium cursor-pointer transition-all duration-150 shrink-0 whitespace-nowrap
                   ${isActive
                     ? 'bg-gradient-to-r from-indigo-500 to-violet-700 text-white border-transparent shadow-[0_1px_8px_rgba(99,102,241,0.4)]'
                     : 'bg-white/[0.03] text-slate-400 border-white/[0.07] hover:bg-white/[0.07] hover:text-slate-200'}`}
@@ -207,7 +206,7 @@ const ChatInput = () => {
 
         {selectedFile && (
           <div className="my-1">
-            <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2 pr-3">
+           <div className="inline-flex max-w-full min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-2 pr-3">
               {previewUrl ? (
                 <img
                   src={previewUrl}
@@ -219,7 +218,7 @@ const ChatInput = () => {
               )}
 
               {selectedFile.type === "application/pdf" && (
-                <span className="text-[12px] text-slate-300 max-w-[200px] truncate">
+               <span className="text-[12px] text-slate-300 min-w-0 max-w-[200px] truncate">
                   {selectedFile.name}
                 </span>
               )}
@@ -246,7 +245,7 @@ const ChatInput = () => {
           disabled={loading}
           placeholder="Ask Anything..."
           rows={3}
-          className="w-full bg-transparent outline-none resize-none text-[14px] text-slate-200 placeholder:text-slate-600 leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden disabled:opacity-50"
+          className="w-full bg-transparent outline-none resize-none text-base md:text-[14px] text-slate-200 placeholder:text-slate-600 leading-relaxed [scrollbar-width:none] [&::-webkit-scrollbar]:hidden disabled:opacity-50"
         />
 
         <div className="flex items-center justify-between">

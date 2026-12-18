@@ -22,7 +22,7 @@ const detectLanguage = (fileName = '') => {
     return 'plaintext'
 }
 
-const Artifact = () => {
+const Artifact = ({ artifactOpen, setArtifactOpen }) => {
     const [collapsed, setCollapsed] = useState(false)
     const [tab, setTab] = useState('code')
     const [activeFile, setActiveFile] = useState(0)
@@ -89,22 +89,31 @@ const Artifact = () => {
 
     return (
         <motion.div
-            initial={{ width: 0, opacity: 0 }}
-            animate={{ width: collapsed ? 48 : 400, opacity: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="hidden lg:flex h-full max-w-[40vw] border-l border-white/[0.06] flex-col overflow-hidden shrink-0"
+            className={`
+        ${artifactOpen ? 'flex' : 'hidden xl:flex'}
+        ${collapsed && !artifactOpen ? 'xl:w-[48px]' : 'xl:w-[400px]'}
+        fixed xl:relative inset-0 z-40 xl:z-auto
+        w-full xl:max-w-[40vw] h-dvh xl:h-full
+        bg-[#0d0f14] border-l border-white/[0.06]
+        flex-col overflow-hidden shrink-0
+    `}
         >
-            {!collapsed ? (
+            {(!collapsed || artifactOpen) ? (
                 <div className="flex flex-col h-full min-h-0 bg-[#0d0f14]">
-                    <div className="h-14 px-4 border-b border-white/[0.06] flex items-center gap-3 shrink-0">
-                        <button
-                            type="button"
-                            aria-label="Collapse panel"
-                            onClick={() => setCollapsed(true)}
-                            className="flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer shrink-0"
-                        >
-                            <PanelRightClose size={16} />
-                        </button>
+                    <div className="min-h-14 px-2 sm:px-4 py-2 border-b border-white/[0.06] flex flex-wrap items-center gap-1.5 sm:gap-3 shrink-0">        <button
+                        type="button"
+                        aria-label="Collapse panel"
+                        onClick={() => {
+                            setArtifactOpen(false)
+                            setCollapsed(true)
+                        }}
+                        className="flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent border-none cursor-pointer shrink-0"
+                    >
+                        <PanelRightClose size={16} />
+                    </button>
 
                         <div className="flex items-center gap-2 flex-1 min-w-0">
                             <div className="flex items-center justify-center w-6 h-6 rounded-md bg-indigo-500/10 border border-indigo-500/20 shrink-0">
@@ -203,6 +212,7 @@ const Artifact = () => {
                                         fontSize: 13,
                                         scrollBeyondLastLine: false,
                                         wordWrap: 'on',
+                                        automaticLayout: true,
                                     }}
                                 />
                             </motion.div>

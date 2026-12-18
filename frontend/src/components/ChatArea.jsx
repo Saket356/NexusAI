@@ -6,7 +6,7 @@ import ChatInput from './ChatInput'
 import getMessages from '../features/getMessages'
 import { setMessages } from '../redux/messageSlice'
 
-function ChatArea() {
+function ChatArea({ setSidebarOpen, setArtifactOpen }) {
   const dispatch = useDispatch()
   const { selectedConversation } = useSelector((state) => state.conversation)
 
@@ -27,7 +27,10 @@ function ChatArea() {
 
   return (
     <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
-      <Nav />
+      <Nav
+        setSidebarOpen={setSidebarOpen}
+        setArtifactOpen={setArtifactOpen}
+      />
       <MessageList />
       <ChatInput />
     </div>

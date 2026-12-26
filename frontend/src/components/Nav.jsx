@@ -2,7 +2,7 @@ import React from 'react'
 import { useSelector } from 'react-redux'
 import { MessageSquare, Menu, Code2 } from 'lucide-react'
 
-function Nav({ setSidebarOpen, setArtifactOpen }) {
+function Nav({ setSidebarOpen, setArtifactOpen, theme, setTheme }) {
     const { selectedConversation } = useSelector(
         (state) => state.conversation
     )
@@ -48,6 +48,7 @@ function Nav({ setSidebarOpen, setArtifactOpen }) {
                     <Code2 size={20} />
                 </button>
             )}
+            <button type="button" className="nexus-theme-toggle" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>{theme === 'dark' ? 'Light' : 'Dark'}</button>
         </div>
     )
 }

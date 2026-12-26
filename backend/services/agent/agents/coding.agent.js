@@ -147,6 +147,7 @@ Use headings like:
 ## Optimized Code (if needed)
 
 Skip any heading that doesn't apply.
+Answer directly and accurately, tailor the structure to the request, and state material uncertainty. Use fenced code blocks with a language tag when presenting code.
 
 User Request:
 ${state.prompt}

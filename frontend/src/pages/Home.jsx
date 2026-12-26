@@ -15,6 +15,8 @@ const Home = () => {
     const dispatch = useDispatch()
     const [sidebarOpen, setSidebarOpen] = useState(false)
 const [artifactOpen, setArtifactOpen] = useState(false)
+const [theme, setTheme] = useState(() => localStorage.getItem('nexus-theme') === 'dark' ? 'dark' : 'light')
+useEffect(() => { localStorage.setItem('nexus-theme', theme) }, [theme])
 
 useEffect(() => {
     const media = window.matchMedia('(min-width: 768px)')
@@ -62,7 +64,7 @@ useEffect(() => {
     }
 
     return (
-        <div className="h-dvh w-full flex bg-[#0d0d14] text-white overflow-hidden relative">
+        <div className={`nexus-theme ${theme === 'dark' ? 'nexus-dark' : ''} h-dvh w-full flex bg-[#0d0d14] text-white overflow-hidden relative`}>
 
     {sidebarOpen && (
         <div
@@ -74,9 +76,11 @@ useEffect(() => {
     <SideBar
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
+        onLogin={googleLogin}
     />
 
     <ChatArea
+    theme={theme} setTheme={setTheme}
         setSidebarOpen={setSidebarOpen}
         setArtifactOpen={setArtifactOpen}
     />
@@ -95,7 +99,7 @@ useEffect(() => {
 
                         <button
                             onClick={googleLogin}
-                            className="w-full flex items-center justify-center gap-3 py-[11px] rounded-xl text-sm font-medium text-white bg-linear-to-br from-indigo-500 to-violet-700 hover:from-indigo-400 hover:to-violet-600 active:from-indigo-600 active:to-violet-800 border border-indigo-500/30 shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/30 transition-all duration-150 cursor-pointer"
+                            className="w-full flex items-center justify-center gap-3 py-[11px] rounded-xl text-sm font-medium border border-[#ded9e9] bg-[#f2eff8] text-[#4e4861] hover:bg-[#e9e4f3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#aa9bc7] transition-colors duration-150 cursor-pointer"
                         >
                             <FcGoogle size={15} />
                             Continue with Google

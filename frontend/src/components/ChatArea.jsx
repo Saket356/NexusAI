@@ -6,11 +6,12 @@ import ChatInput from './ChatInput'
 import getMessages from '../features/getMessages'
 import { setMessages } from '../redux/messageSlice'
 
-function ChatArea({ setSidebarOpen, setArtifactOpen }) {
+function ChatArea({ setSidebarOpen, setArtifactOpen, theme, setTheme }) {
   const dispatch = useDispatch()
   const { selectedConversation } = useSelector((state) => state.conversation)
   const [loading, setLoading] = useState(false)
   const [loadingAgent, setLoadingAgent] = useState('auto')
+  const [value, setValue] = useState('')
   useEffect(() => {
     const getMesg = async () => {
       if (!selectedConversation?._id) {
@@ -29,14 +30,18 @@ function ChatArea({ setSidebarOpen, setArtifactOpen }) {
   return (
     <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden">
       <Nav
+      theme={theme} setTheme={setTheme}
         setSidebarOpen={setSidebarOpen}
         setArtifactOpen={setArtifactOpen}
       />
       <MessageList
+      onSuggestion={setValue}
         loading={loading}
         loadingAgent={loadingAgent}
       />
       <ChatInput
+      value={value}
+      setValue={setValue}
         loading={loading}
         setLoading={setLoading}
         setLoadingAgent={setLoadingAgent}

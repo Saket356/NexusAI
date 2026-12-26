@@ -2,10 +2,15 @@ import React, { useState, useEffect } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { X } from 'lucide-react'
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
+import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
 
 const MessageBubble = ({ role, content, images = [] }) => {
   const isUser = role === 'user'
+  const isArtifact = !isUser && /^#.*(?:PDF Generated|PPT Generated|Image Generated Successfully)/i.test(String(content ?? '').trimStart())
   const [lightBox, setLightBox] = useState(null)
+  const [copyStatus, setCopyStatus] = useState('')
+  const copyMessage = async () => { try { await navigator.clipboard.writeText(String(content ?? '')); setCopyStatus('Copied'); } catch { setCopyStatus('Copy failed'); } setTimeout(() => setCopyStatus(''), 2000); }
 
   // only assistant messages show images; accept strings or { url } objects
   const imageList = !isUser && Array.isArray(images)
@@ -25,6 +30,7 @@ const MessageBubble = ({ role, content, images = [] }) => {
   return (
     <div className={`flex w-full min-w-0 ${isUser ? 'justify-end' : 'justify-start'}`}>
       <div
+      style={isArtifact ? { width: 'min(95%, 320px)', height: 320, overflowY: 'auto' } : undefined}
         className={`max-w-[95%] md:max-w-[85%] xl:max-w-[80%] min-w-0 px-3 sm:px-4 py-2.5 rounded-2xl text-[13.5px] leading-relaxed break-words overflow-hidden        ${isUser
             ? 'bg-gradient-to-br from-indigo-500 to-violet-700 text-white rounded-tr-sm whitespace-pre-wrap'
             : 'bg-white/[0.04] border border-white/[0.07] text-slate-200 rounded-tl-sm'
@@ -50,6 +56,7 @@ const MessageBubble = ({ role, content, images = [] }) => {
                   loading="lazy"
                   onClick={() => setLightBox(src)}
                   onError={(e) => e.currentTarget.remove()}
+                  style={isArtifact ? { maxHeight: 180 } : undefined}
                   className="my-2 max-w-full max-h-[420px] object-contain rounded-xl border border-white/10 cursor-zoom-in hover:opacity-90 transition"
                 />
               ),
@@ -59,9 +66,8 @@ const MessageBubble = ({ role, content, images = [] }) => {
                 ) : (
                   <code className="px-1.5 py-0.5 rounded bg-white/[0.08] text-indigo-300 text-[12.5px]" {...props}>{children}</code>
                 ),
-              pre: (props) => (
-             <pre className="my-2 p-3 rounded-lg bg-black/40 border border-white/[0.06] max-w-full overflow-x-auto" {...props} />   ),
-              table: (props) => (
+              pre: ({ children }) => <SyntaxHighlighter language={children?.props?.className?.replace('language-', '') || 'text'} style={oneDark} customStyle={{ margin: '0.5rem 0', borderRadius: '0.75rem', fontSize: '0.8rem', maxWidth: '100%' }}>{String(children?.props?.children ?? '').replace(/\n$/, '')}</SyntaxHighlighter>,
+                            table: (props) => (
                 <div className="my-2 max-w-full overflow-x-auto">
                   <table className="w-full text-left border-collapse" {...props} />
                 </div>
@@ -89,6 +95,7 @@ const MessageBubble = ({ role, content, images = [] }) => {
             ))}
           </div>
         )}
+        <button type="button" onClick={copyMessage} aria-label="Copy message" className="mt-2 block rounded-md border border-current px-2 py-1 text-xs opacity-80 hover:opacity-100 focus-visible:outline focus-visible:outline-2">{copyStatus || 'Copy'}</button>
       </div>
 
       {lightBox && (

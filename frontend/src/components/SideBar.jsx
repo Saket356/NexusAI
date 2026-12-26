@@ -28,7 +28,7 @@ import {
 import { setUserdata } from '../redux/userSlice'
 import logOut from '../features/logOut'
 
-const SideBar = ({ sidebarOpen, setSidebarOpen }) => {
+const SideBar = ({ sidebarOpen, setSidebarOpen, onLogin }) => {
     const [collapsed, setCollapsed] = useState(
         () => window.innerWidth < 1024
     )
@@ -204,7 +204,7 @@ const SideBar = ({ sidebarOpen, setSidebarOpen }) => {
                         }}
                         className="flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 cursor-pointer"
                     >
-                        <PenSquare size={14} />
+                        <img src="/nexus-favicon.svg" alt="" className="w-6 h-6 shrink-0" />
                     </button>
 
                     <span className="text-[16px] font-semibold text-slate-100 tracking-tight flex-1 truncate">
@@ -356,7 +356,7 @@ const SideBar = ({ sidebarOpen, setSidebarOpen }) => {
 
                         </div>
                     ) : (
-                        <button>Login</button>
+                        <button type="button" onClick={onLogin} className="nexus-login">Login</button>
                     )}
 
                 </div>

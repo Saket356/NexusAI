@@ -90,7 +90,7 @@ function BillingDrawer({ open, onClose, onSelectPlan }) {
                         animate={{ x: 0 }}
                         exit={{ x: '100%' }}
                         transition={{ duration: 0.25 }}
-                        className="fixed right-0 top-0 z-50 h-dvh w-full max-w-[380px] bg-[#0f1117] border-l border-white/10 shadow-2xl flex flex-col"
+                        className="fixed right-0 top-0 z-50 h-dvh w-full max-w-[380px] bg-[#0d0f14] border-l border-white/10 shadow-2xl flex flex-col"
                     >
                         <div className="h-14 px-5 border-b border-white/[0.06] flex items-center justify-between shrink-0">
                             <div className="flex items-center gap-2 text-slate-100 text-sm font-semibold">
@@ -112,7 +112,7 @@ function BillingDrawer({ open, onClose, onSelectPlan }) {
                                 <div className="flex justify-between items-center">
                                     <div>
                                         <p className="text-slate-400 text-sm">Current Plan</p>
-                                        <h3 className="text-white text-xl font-bold capitalize">
+                                        <h3 className="text-slate-100 text-xl font-bold capitalize">
                                             {userData?.plan || 'free'}
                                         </h3>
                                     </div>
@@ -142,7 +142,7 @@ function BillingDrawer({ open, onClose, onSelectPlan }) {
                                 <div key={p.id} className="rounded-xl bg-white/[0.03] border border-white/[0.07] p-4 flex flex-col gap-3">
                                     <div className="flex items-baseline justify-between">
                                         <h3 className="text-sm font-semibold text-slate-100">{p.name}</h3>
-                                        <span className="text-lg font-semibold text-indigo-400">₹{p.amount}</span>
+                                        <span className="text-lg font-semibold text-slate-100">₹{p.amount}</span>
                                     </div>
 
                                     <ul className="flex flex-col gap-1.5">

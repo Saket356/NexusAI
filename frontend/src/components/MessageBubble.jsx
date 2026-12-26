@@ -32,7 +32,7 @@ const MessageBubble = ({ role, content, images = [] }) => {
       <div
       style={isArtifact ? { width: 'min(95%, 320px)', height: 320, overflowY: 'auto' } : undefined}
         className={`max-w-[95%] md:max-w-[85%] xl:max-w-[80%] min-w-0 px-3 sm:px-4 py-2.5 rounded-2xl text-[13.5px] leading-relaxed break-words overflow-hidden        ${isUser
-            ? 'bg-gradient-to-br from-indigo-500 to-violet-700 text-white rounded-tr-sm whitespace-pre-wrap'
+            ? 'bg-[#EDE9F7] text-[#292536] rounded-tr-sm whitespace-pre-wrap'
           : isArtifact ? 'bg-white/[0.04] border border-white/[0.07] text-slate-200 shadow-sm' : 'bg-transparent border-0 text-slate-200'
           }`}
       >
@@ -95,8 +95,20 @@ const MessageBubble = ({ role, content, images = [] }) => {
             ))}
           </div>
         )}
-      <button type="button" onClick={copyMessage} aria-label="Copy message" title={copyStatus || 'Copy message'} className={`mt-3 inline-flex items-center gap-1.5 rounded-lg p-1.5 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${isUser ? 'text-white/80 hover:bg-white/15 hover:text-white' : 'text-slate-500 hover:bg-slate-500/10 hover:text-indigo-500'}`}>{copyStatus === 'Copied' ? <Check size={16} /> : <Copy size={16} />}{copyStatus && <span role="status">{copyStatus}</span>}</button>`
-      </div>
+     <button
+  type="button"
+  onClick={copyMessage}
+  aria-label="Copy message"
+  title={copyStatus || 'Copy message'}
+  className={`mt-3 inline-flex items-center gap-1.5 rounded-lg p-1.5 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+    isUser
+      ? 'text-[#777184] hover:bg-black/5 hover:text-[#292536]'
+      : 'text-slate-500 hover:bg-slate-500/10 hover:text-indigo-500'
+  }`}
+>
+  {copyStatus === 'Copied' ? <Check size={16} /> : <Copy size={16} />}
+  {copyStatus && <span role="status">{copyStatus}</span>}
+</button>  </div>
 
       {lightBox && (
         <div
